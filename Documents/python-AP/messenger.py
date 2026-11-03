@@ -7,7 +7,15 @@ import json
 def load_server_data_from_file():
     with open("storage.json","r") as fichier:
         server_data = json.load(fichier)
-    return server_data
+        users = [User(u["id"], u["name"]) for u in server_data["users"]]
+
+    channels = [Channel(c["id"], c["name"], c["member_ids"])
+        for c in server_data["channels"]]
+
+    messages = [Message( m["id"], datetime.strptime(m["reception_date"], "%Y-%m-%d %H:%M:%S"), m["sender_id"],m["channel"],m["content"])
+                for m in server_data["messages"] ]
+
+    return {"users": users, "channels": channels, "messages": messages}
 
 
    
@@ -168,6 +176,35 @@ def Menu_groupe():
 
 
 Menu_principal()
+
+
+class User:
+    def __init__(self, id, name):
+        self.id = id
+        self.name = name
+
+class Channel:
+    def __init__(self, id, name, member_ids):
+        self.id = id
+        self.name = name
+        self.member_ids = member_ids
+
+class Message:
+    def __init__(self, id, reception_date, sender_id, channel, content):
+        self.id = id
+        self.reception_date = reception_date  # un objet datetime
+        self.sender_id = sender_id
+        self.channel = channel
+        self.content = content
+
+
+
+
+
+
+
+
+        
 
 
 
