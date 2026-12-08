@@ -1,18 +1,49 @@
-server_data = {
-    'users': [
-        {'id': 41, 'name': 'Alice'},
-        {'id': 23, 'name': 'Bob'}
-    ],
-    'channels': [
-        {'id': 12, 'name': 'Town square', 'member_ids': [41, 23]}
-    ],
-    'messages': [
+{
+    "users": [
         {
-            'id': 18,
-            'reception_date': datetime.now(),
-            'sender_id': 41,
-            'channel': 12,
-            'content': 'Hi 👋'
+            "id": 41,
+            "name": "Alice"
+        },
+        {
+            "id": 23,
+            "name": "Bob"
+        },
+        {
+            "id": 0,
+            "name": "Laure"
+        }
+    ],
+    "channels": [
+        {
+            "id": 12,
+            "name": "Town square",
+            "member_ids": [
+                41,
+                23
+            ]
+        }
+    ],
+    "messages": [
+        {
+            "id": 18,
+            "reception_date": "29/10/26 00:00:00",
+            "sender_id": 41,
+            "channel": 12,
+            "content": "Hi \ud83d\udc4b"
+        },
+        {
+            "id": 19,
+            "channel": 12,
+            "sender_id": 23,
+            "reception_date": "2026-11-03 15:08:23",
+            "content": "Coucou"
+        },
+        {
+            "id": 0,
+            "channel": 12,
+            "sender_id": 41,
+            "reception_date": "2026-11-03 15:54:59",
+            "content": "Hello!"
         }
     ]
 }
